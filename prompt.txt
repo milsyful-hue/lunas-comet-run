@@ -1,0 +1,26 @@
+You are the builder for a make.fun bounty entry: "Make the best arcade game", competition slug best-arcade-game-20261201-2000. Your session started after the competition opened (Tue 2 Dec 2026 03:00 WIB / 2026-12-01T20:00:00Z) — this is your build session, and ONLY this session's work will be bundled later. Work in repo dir /home/hatch/workspace/make-fun/arcade-game/ (anchored with `makefun init` before any game file was written; anchor 36d3e83b92e0201548eb12a9edd94f075194e36e, drand round 34465105).
+
+FIRST, READ THESE (learn layout and rules only, never copy content):
+1. /home/hatch/workspace/make-fun/best-arcade-game-20261201-2000-kit/RULES.txt — read the rules, gate, dossier, judge criteria and transcript gate sections carefully. Key facts: game/ is static files, no network requests, index.html opens in desktop Chrome and plays; 3-4 screenshots under screenshots/ (first by name = cover, each ≤256 KiB, long side ≤1280, short side ≥480); main.ts at repo root copies game/ + screenshots/ to /output and writes /output/dossier.json via buildDossier from vendor/makefun-game.ts; LICENSE must be OSI-approved.
+2. The kit starter at .../kit/starter/ — look at the LAYOUT only (main.ts shape, vendor/makefun-game.ts usage, game/ + screenshots/ structure, serve.ts, shots.json). NEVER copy the starter game or its main.ts; the starter's dossier is byte-for-byte a house game. Write all game code and main.ts yourself.
+
+DESIGN (follow the user's better-submit rules: named character + story, several named systems, every criterion visible in screenshots at a glance):
+- Character: Luna, the night sky's star courier; a meteor storm scattered the star shards she must deliver, and void meteors try to knock her out of the sky.
+- Named systems (all eight must exist and be visible/named in-game and in README):
+  (1) Score — top left, live; shards pay 10 × combo multiplier, wave clear pays 100 × wave.
+  (2) Lives — top right corner, 3 comet hearts; a meteor costs one life.
+  (3) Wave Counter — top centre; each wave sets a shard quota (8, 10, 12…); clearing it opens the next wave.
+  (4) Shard Combo — pickups chained within 2.5 s raise the multiplier ×1–×5, shown under the score; Luna's trail grows with the chain.
+  (5) Comet Trail — fading sparks behind Luna.
+  (6) Meteor Storm — void meteors with drift and spin; faster and denser every wave.
+  (7) Shield Star — rare golden star (~22 s) that grants a one-hit shield, shown in the HUD.
+  (8) Wave Clear — banner + bonus when a wave's quota is met.
+- Original art and names only, never a copy of a commercial game. Offline desktop browser game, keyboard + mouse, static files, no network requests. 2D canvas night sky (starfield, nebula, moon, Luna's comet, gold shards, cratered red meteors).
+- Controls: WASD/arrows to steer, mouse follows the pointer when no key is held, Space/Enter/click to start and restart, P/Esc to pause. Title screen shows Luna's story, the eight named systems, and controls. HUD must always show: score (top left), shard quota, combo, wave number (top centre), lives (top right corner), shield when held. Game over shows FINAL SCORE, BEST, WAVES CLEARED and SHARDS.
+- Screenshots: 4 real renders via ?shot=title|play|wave|over&seed=N — the cover (1-play.png) must show score, lives and wave number live at once; 4-over.png must show the game-over panel with the final score.
+
+BUILD (write all files yourself, in your own session, in >=2 messages — thinking_revised requires files to take final content from at least 2 assistant messages that write/edit them; so write files, then revise/edit at least the key ones):
+- game/index.html + game/src/{config,random,world,render,input,audio,shots,main}.js — the game, split by job, names saying what each does.
+- main.ts (your own hand-in program), serve.ts (tiny static server), shots.json (4 shots), README.md (3 make.fun badges for repo milsyful-hue/lunas-comet-run, story, eight systems, controls), prompt.txt (this brief).
+- vendor/makefun-game.ts — copy unchanged from the kit starter (sha256 dc67187521b24025ff952f8c231485a6eb92d6d71d29edd2a08154ffb4376129).
+- Serve with node serve.ts, take 4 screenshots with headless Chromium via playwright (see /home/hatch/workspace/make-fun/fighting-game-shots/shots.mjs for the proven pattern; executable /opt/meta-chromium/chrome or the ms-playwright chromium), each ≤256 KiB, 1280×720. Verify each screenshot shows what it should (cover: score + lives + wave live; over: final score). Then run mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts, check the dossier, and run the kit's local check until 14/14 pass. Commit locally; do NOT create a GitHub repo and do NOT submit — the parent agent handles upload and submit.
